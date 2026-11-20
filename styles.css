@@ -26,9 +26,12 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
 body {
   margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -39,7 +42,9 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
-h1, h2, h3, h4, h5 { margin: 0; line-height: 1.3; letter-spacing: -0.02em; }
+h1, h2, h3, h4, h5 { margin: 0; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+p, li, td, figcaption, summary { text-wrap: pretty; }
+.m-only { display: none; }
 p { margin: 0; }
 table { border-collapse: collapse; width: 100%; }
 [hidden] { display: none !important; }
@@ -88,7 +93,7 @@ table { border-collapse: collapse; width: 100%; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,15,26,.88) 0%, rgba(11,15,26,.55) 45%, rgba(11,15,26,.1) 100%), linear-gradient(0deg, rgba(11,15,26,.6), transparent 40%); }
 .hero-inner { position: relative; width: min(var(--max), 100% - 40px); margin: 0 auto; padding: 120px 0 80px; }
 .hero-slogan { color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: .2em; margin-bottom: 18px; }
-.hero h1 { font-size: clamp(42px, 7vw, 84px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.hero h1 { font-size: clamp(34px, 7vw, 84px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
 .hero-copy { margin-top: 22px; font-size: clamp(17px, 2vw, 22px); color: rgba(255,255,255,.85); }
 .hero-chips { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 720px; }
 .hero-chips li { padding: 9px 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(255,255,255,.08); backdrop-filter: blur(6px); font-size: 15px; }
@@ -203,6 +208,9 @@ table { border-collapse: collapse; width: 100%; }
 .stat-grid .is-ours span, .stat-grid .is-ours p { color: rgba(255,255,255,.8); }
 .stat-grid strong { display: block; margin: 8px 0 4px; font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
 .stat-grid p { font-size: 14px; color: var(--ink-2); }
+.section-dark .stat-grid article:not(.is-ours) { color: var(--ink, #1a1a1a); }
+.section-dark .stat-grid article:not(.is-ours) strong { color: var(--red); }
+.section-dark .slp-services li { color: var(--ink, #1a1a1a); }
 .spec-table { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); font-size: 15px; }
 .spec-table th, .spec-table td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 .spec-table th { width: 32%; background: var(--bg-soft); color: var(--ink-2); font-weight: 700; white-space: nowrap; }
@@ -234,7 +242,7 @@ table { border-collapse: collapse; width: 100%; }
 .donut-row { display: flex; align-items: center; gap: 28px; padding: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 .donut-row + .donut-row { margin-top: 16px; }
 .donut { --a: 50; width: 168px; height: 168px; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--red) calc(var(--a) * 1%), #c9c6c1 0); }
-.donut.multi { background: conic-gradient(var(--red) 0 55.6%, #9a9690 55.6% 88.7%, #d9d6d1 88.7% 100%); }
+.donut.multi { background: conic-gradient(var(--red) 0 55.6%, #9a9690 55.6% 100%); }
 .donut > div { width: 112px; height: 112px; border-radius: 50%; background: #fff; display: grid; place-content: center; text-align: center; }
 .donut strong { font-size: 26px; font-weight: 800; color: var(--red); line-height: 1.1; }
 .donut span { font-size: 13px; color: var(--ink-2); }
@@ -453,4 +461,93 @@ table { border-collapse: collapse; width: 100%; }
   .plan-info h3 { font-size: 32px; }
   .builder-logos { flex-direction: column; }
   .builder-logos img { flex: none; }
+}
+
+/* =================== Mobile: fixed-width page & readability =================== */
+/* 넓은 표를 화면 폭 안의 카드/압축 표로 전환 (좌우 스크롤·잘림 없음) */
+@media (max-width: 760px) {
+  .m-only { display: block; }
+  .pc-only { display: none; }
+
+  .matrix-table.matrix-m { min-width: 0; font-size: 14px; }
+  .matrix-m th, .matrix-m td { padding: 10px 4px; }
+  .matrix-m thead th { font-size: 13px; line-height: 1.3; }
+  .matrix-m tbody th { font-weight: 800; color: var(--ink); }
+  .matrix-m td:nth-child(2) { font-size: 13px; color: var(--ink-3); }
+
+  /* 상품 경쟁력 비교표 → 항목별 카드 */
+  .compare-table { min-width: 0; background: transparent; border-radius: 0; overflow: visible; font-size: 15px; }
+  .compare-table thead { display: none; }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: auto; }
+  .compare-table tr { margin-bottom: 12px; border-radius: var(--radius); overflow: hidden; background: #fff; }
+  .compare-table tbody th { width: auto; padding: 12px 18px; background: var(--navy-700); color: var(--gold-light); font-size: 16px; }
+  .compare-table th, .compare-table td { padding: 14px 18px; border-bottom: 0; line-height: 1.6; }
+  .compare-table td::before { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--ink-3); }
+  .compare-table td:not(.is-ours)::before { content: "인근 상품"; }
+  .compare-table td.is-ours { border-top: 1px solid var(--line); }
+  .compare-table td.is-ours::before { content: "힐스테이트 오송레이크센트럴"; color: var(--red); }
+
+  /* 신영SLP 운영 실적표 → 실적별 카드 */
+  .spec-table.track { min-width: 0; border: 0; background: transparent; }
+  .spec-table.track thead { display: none; }
+  .spec-table.track tbody { display: grid; gap: 8px; }
+  .spec-table.track tr { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 14px 16px; border-radius: 10px; background: #fff; }
+  .spec-table.track td { display: block; padding: 0; border: 0; }
+  .spec-table.track td:nth-child(2) { font-weight: 800; }
+  .spec-table.track td:nth-child(3), .spec-table.track td:nth-child(4) { grid-column: 1 / -1; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+  .spec-table.track td:nth-child(3)::before { content: "상품 · "; font-weight: 700; color: var(--ink-3); }
+}
+
+/* 폰트·여백을 모바일 화면 폭에 맞춰 재조정 (줄바꿈 가독성) */
+@media (max-width: 600px) {
+  body { font-size: 16px; line-height: 1.7; }
+  .section { padding-top: 64px; padding-bottom: 64px; }
+
+  .hero h1 { font-size: clamp(32px, 10vw, 42px); line-height: 1.15; }
+  .hero-slogan { font-size: 12px; letter-spacing: .14em; }
+  .hero-copy { font-size: 16px; line-height: 1.65; }
+  .hero-actions .btn { flex: 1 1 auto; }
+
+  .section-heading h2 { font-size: clamp(23px, 6.6vw, 27px); line-height: 1.38; }
+  .section-heading p:not(.chapter):not(.eyebrow) { font-size: 15.5px; line-height: 1.75; }
+  .lead-copy h2, .closing h2 { font-size: clamp(22px, 6.4vw, 26px); line-height: 1.38; }
+  .sub-heading { font-size: 20px; margin-top: 52px; }
+  .sub-lead { font-size: 15px; line-height: 1.75; }
+  .vs-title { font-size: 21px; line-height: 1.4; }
+  .chapter, .eyebrow { font-size: 12px; }
+
+  .premium-card h3 { margin: 18px 20px 6px; font-size: 19px; }
+  .premium-card p { margin: 0 20px; }
+  .value-row article, .vs-block { padding: 22px 18px; }
+  .stat-grid article { padding: 20px 18px; }
+  .stat-grid strong { font-size: 30px; }
+  .spec-table { font-size: 14.5px; }
+  .spec-table th, .spec-table td { padding: 12px 14px; }
+  .spec-table th { width: 34%; white-space: normal; }
+  .rank-table { font-size: 14px; }
+  .rank-table th, .rank-table td { padding: 10px 10px; }
+  .rank-table td:first-child, .rank-table th:first-child { width: 44px; }
+  .pillar-list li { padding: 18px; }
+  .pl-tag { font-size: 16px; }
+  .plan-info { padding: 22px 18px; }
+  .plan-img { padding: 14px; }
+  .plan-tabs { padding: 12px; }
+  .plan-tabs button { padding: 8px 13px; font-size: 13.5px; }
+  .vs figcaption { font-size: 14.5px; }
+  .rent-table { font-size: 13px; }
+  .rent-table th, .rent-table td { padding: 10px 6px; }
+  .rent-table tbody th { font-size: 17px; width: 52px; }
+
+  /* 너무 작은 글자(13px 이하) 최소 크기 보정 */
+  .frame figcaption, .disclaimer, .source, .persona-grid p, .stat-grid p, .zone-grid p,
+  .award-grid p, .slp-intro > p:not(.slp-tag), .slp-cases p, .plan-info ol p, .plan-info .pi-opt { font-size: 14px; line-height: 1.65; }
+  .faq-list summary { font-size: 15.5px; padding: 18px 48px 18px 18px; line-height: 1.5; }
+  .faq-list details p { padding: 0 18px 18px; font-size: 15px; line-height: 1.75; }
+  .closing-list li { font-size: 15px; }
+
+  /* iOS 입력창 포커스 자동 확대 방지(16px 이상) */
+  .lead-form input[type="text"], .lead-form input[type="tel"], .lead-form select { font-size: 16px; }
+
+  .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .floating-actions { padding-bottom: env(safe-area-inset-bottom); background: var(--navy); }
 }
