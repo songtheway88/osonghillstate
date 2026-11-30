@@ -323,6 +323,9 @@ function initLeadForm() {
           utm_medium: params.get("utm_medium") || "",
           utm_campaign: params.get("utm_campaign") || "",
           utm_content: params.get("utm_content") || "",
+          // 대시보드 유입 분석: 방문 기록(track.js)과 같은 세션으로 묶는다
+          session_id: (window.bunyangTrack && window.bunyangTrack.sessionId) || "",
+          referrer: (window.bunyangTrack && window.bunyangTrack.referrer) || document.referrer || "",
         }),
       });
       const result = await res.json().catch(() => ({}));

@@ -27,6 +27,8 @@ async function sendToDashboard(lead) {
         utm_medium: lead.utm_medium || 'landing_form',
         utm_campaign: lead.utm_campaign || null,
         utm_content: lead.utm_content || null,
+        session_id: lead.session_id || null,
+        referrer: lead.referrer || null,
       }),
       signal: controller.signal,
     });
@@ -98,6 +100,8 @@ function normalizeLead(body) {
     utm_medium: sanitizeText(body.utm_medium),
     utm_campaign: sanitizeText(body.utm_campaign),
     utm_content: sanitizeText(body.utm_content),
+    session_id: sanitizeText(body.session_id).slice(0, 64),
+    referrer: sanitizeText(body.referrer),
   };
 }
 
